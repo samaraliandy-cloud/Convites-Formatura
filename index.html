@@ -3,37 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Convite de Formatura - Dra. Samara Costa (Odontologia)</title>
-    <!-- Tailwind CSS -->
+    <title>Formatura - Dra. Samara Costa | Cirurgiã-Dentista</title>
+    <!-- Carregando Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Carregando Fontes Google elegantes para combinar com o layout -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        vinho: {
-                            dark: '#1a0508',
-                            DEFAULT: '#4A1525',
-                            light: '#6E1F36',
-                            envelopeShadow: '#2c0b13',
-                            pale: '#FFFFFF'
+                        burgundy: {
+                            DEFAULT: '#5E1118',
+                            dark: '#3D090E',
+                            light: '#7A1922',
                         },
-                        dourado: {
-                            light: '#FDF8E2',
-                            DEFAULT: '#D4AF37',
-                            dark: '#9A7113',
-                            shimmer: '#E6C687'
+                        gold: {
+                            DEFAULT: '#C59B5F',
+                            light: '#E3C794',
+                            dark: '#9E773E',
+                        },
+                        champagne: {
+                            DEFAULT: '#F5ECE1',
+                            light: '#FAF5EF',
+                            dark: '#E8D8C5',
                         }
                     },
                     fontFamily: {
-                        serif: ['"Cormorant Garamond"', 'serif'],
-                        script: ['"Great Vibes"', 'cursive'],
-                        sans: ['"Montserrat"', 'sans-serif']
+                        cinzel: ['Cinzel', 'serif'],
+                        cormorant: ['Cormorant Garamond', 'serif'],
+                        script: ['Alex Brush', 'cursive'],
+                        sans: ['Montserrat', 'sans-serif'],
                     }
                 }
             }
@@ -41,393 +44,677 @@
     </script>
 
     <style>
+        /* Efeitos de fundo, partículas douradas (bokeh) e texturas */
+        body {
+            background-color: #2A080B;
+            background-image: radial-gradient(circle at center, #4A0E14 0%, #1F0407 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 1rem 0.5rem;
+        }
+
+        .invitation-card {
+            background: radial-gradient(circle at 50% 35%, #FDF9F3 0%, #EFE2D3 60%, #DFCCB6 100%);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(197, 155, 95, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efeito de brilho dourado nas bordas (Bokeh) */
+        .bokeh-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(circle at 92% 8%, rgba(227, 199, 148, 0.55) 0%, transparent 25%),
+                radial-gradient(circle at 88% 15%, rgba(255, 240, 200, 0.7) 0%, transparent 4%),
+                radial-gradient(circle at 95% 22%, rgba(227, 199, 148, 0.5) 0%, transparent 6%),
+                radial-gradient(circle at 8% 58%, rgba(227, 199, 148, 0.45) 0%, transparent 22%),
+                radial-gradient(circle at 12% 65%, rgba(255, 245, 215, 0.65) 0%, transparent 3%),
+                radial-gradient(circle at 85% 75%, rgba(227, 199, 148, 0.4) 0%, transparent 20%);
+            z-index: 1;
+        }
+
+        /* Cortina de seda superior esquerda (SVG estilizado com gradientes) */
+        .silk-top-left {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 240px;
+            height: 280px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Cortina de seda inferior direita */
+        .silk-bottom-right {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 240px;
+            height: 220px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Cortina inferior esquerda */
+        .silk-bottom-left {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 180px;
+            height: 180px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Animação suave de entrada */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.8s ease-out forwards;
+        }
+
+        /* Efeito de brilho metálico no monograma */
         .gold-gradient-text {
-            background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
+            background: linear-gradient(135deg, #9E773E 0%, #DFC08A 45%, #B88B4A 70%, #8C6630 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .gold-bg {
-            background: linear-gradient(135deg, #D4AF37 0%, #9A7113 100%);
+
+        /* Área de foto com máscara suave na base */
+        .portrait-container {
+            position: relative;
         }
-        .carta-sombra {
-            box-shadow: 0 25px 50px -12px rgba(212, 175, 55, 0.25), 0 0 30px rgba(0, 0, 0, 0.1);
+        .portrait-fade {
+            mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
         }
 
-        /* Envelope Styles */
-        .envelope-container {
-            perspective: 1400px;
+        /* Botão pulsante sutil */
+        @keyframes pulseGold {
+            0%, 100% { box-shadow: 0 4px 15px rgba(94, 17, 24, 0.35), 0 0 0 0 rgba(197, 155, 95, 0.5); }
+            50% { box-shadow: 0 4px 20px rgba(94, 17, 24, 0.5), 0 0 0 6px rgba(197, 155, 95, 0); }
         }
-        .envelope-flap-top {
-            clip-path: polygon(0 0, 50% 100%, 100% 0);
-            transform-origin: top;
-            transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .envelope-flap-left {
-            clip-path: polygon(0 0, 0 100%, 50% 50%);
-        }
-        .envelope-flap-right {
-            clip-path: polygon(100% 0, 100% 100%, 50% 50%);
-        }
-        .envelope-flap-bottom {
-            clip-path: polygon(0 100%, 50% 50%, 100% 100%);
-        }
-
-        .open-envelope .envelope-flap-top {
-            transform: rotateX(180deg);
-            z-index: 5;
-        }
-        .open-envelope .seal-btn {
-            transform: scale(0) rotate(180deg);
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.5s ease-in-out;
-        }
-        .open-envelope .envelope-body {
-            opacity: 0;
-            pointer-events: none;
-            transform: scale(1.05);
-            transition: all 0.6s ease-in-out 0.3s;
-        }
-
-        @keyframes pulse-gold {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
-            50% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); }
-        }
-        .seal-pulse {
-            animation: pulse-gold 2.2s infinite;
-        }
-
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FFFFFF;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #D4AF37;
-            border-radius: 4px;
+        .btn-pulse {
+            animation: pulseGold 2.5s infinite;
         }
     </style>
 </head>
-<body class="bg-gradient-to-br from-gray-900 via-[#1a0508] to-gray-950 min-h-screen flex items-center justify-center p-2 sm:p-4 font-sans relative overflow-x-hidden">
+<body class="font-sans antialiased text-burgundy selection:bg-burgundy selection:text-champagne">
 
-    <!-- Áudio HTML5 e Elemento Web Audio -->
-    <audio id="bgMusic" loop preload="auto" crossorigin="anonymous">
-        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf7f6.mp3?filename=gentle-piano-ambient-111195.mp3" type="audio/mpeg">
-    </audio>
+    <!-- Container Principal do Convite (Proporção Mobile/Card Vertical) -->
+    <main class="invitation-card w-full max-w-[440px] rounded-[28px] border-2 border-gold/40 px-5 py-8 sm:px-7 sm:py-10 flex flex-col items-center text-center">
+        
+        <!-- Camada de Partículas Douradas -->
+        <div class="bokeh-layer"></div>
 
-    <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:24px_24px]"></div>
+        <!-- Decoração de Tecido Seda Superior Esquerdo -->
+        <svg class="silk-top-left" viewBox="0 0 240 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="silkGrad1" x1="0" y1="0" x2="180" y2="220" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38060B"/>
+                    <stop offset="35%" stop-color="#6E121B"/>
+                    <stop offset="65%" stop-color="#480910"/>
+                    <stop offset="100%" stop-color="#7A1822"/>
+                </linearGradient>
+                <linearGradient id="goldRim" x1="0" y1="0" x2="220" y2="240" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#E6C994"/>
+                    <stop offset="50%" stop-color="#B88B4A"/>
+                    <stop offset="100%" stop-color="#F2DCAC"/>
+                </linearGradient>
+            </defs>
+            <path d="M-10 -10 L195 -10 C150 60, 70 140, -10 250 Z" fill="url(#silkGrad1)"/>
+            <path d="M-10 -10 L130 -10 C95 55, 45 120, -10 190 Z" fill="#2B0408" opacity="0.45"/>
+            <path d="M40 -10 C75 45, 45 125, -10 185" stroke="#8C1D28" stroke-width="14" stroke-linecap="round" opacity="0.35"/>
+            <!-- Borda Dourada da Seda -->
+            <path d="M195 -10 C150 60, 70 140, -10 250" stroke="url(#goldRim)" stroke-width="3.5"/>
+            <path d="M155 -10 C120 55, 55 130, -10 220" stroke="url(#goldRim)" stroke-width="1.5" opacity="0.8"/>
+        </svg>
 
-    <!-- WRAPPER PRINCIPAL -->
-    <div id="envelopeWrapper" class="envelope-container relative w-full max-w-md aspect-[9/16] max-h-[92vh] z-20 flex items-center justify-center transition-all duration-700">
+        <!-- Decoração de Tecido Seda Inferior Direito -->
+        <svg class="silk-bottom-right" viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="silkGrad2" x1="240" y1="220" x2="60" y2="40" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38060B"/>
+                    <stop offset="45%" stop-color="#6E121B"/>
+                    <stop offset="80%" stop-color="#4A0A11"/>
+                    <stop offset="100%" stop-color="#7D1923"/>
+                </linearGradient>
+            </defs>
+            <path d="M250 230 L65 230 C115 170, 175 110, 250 35 Z" fill="url(#silkGrad2)"/>
+            <path d="M250 230 L125 230 C165 180, 200 135, 250 85 Z" fill="#2B0408" opacity="0.4"/>
+            <path d="M65 230 C115 170, 175 110, 250 35" stroke="url(#goldRim)" stroke-width="3.5"/>
+        </svg>
 
-        <!-- CONTEÚDO DO CONVITE (Tipo Carta Digital Completa em Branco e Dourado) -->
-        <div id="cartaContent" class="absolute inset-0 w-full h-full bg-white rounded-2xl carta-sombra border-2 border-dourado/60 overflow-y-auto opacity-0 scale-95 transition-all duration-700 z-10 flex flex-col">
+        <!-- Decoração Inferior Esquerda (Seda + Canudo/Diploma com Laço Bordô) -->
+        <svg class="silk-bottom-left" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M-10 190 L135 190 C90 145, 45 105, -10 55 Z" fill="url(#silkGrad1)"/>
+            <path d="M135 190 C90 145, 45 105, -10 55" stroke="url(#goldRim)" stroke-width="3"/>
+            <!-- Diploma / Pergaminho enrolado -->
+            <g transform="translate(8, 108) rotate(32)">
+                <rect x="0" y="0" width="135" height="26" rx="13" fill="#E8D2B5" stroke="#B88B4A" stroke-width="1.5"/>
+                <ellipse cx="130" cy="13" rx="6" ry="12" fill="#C9A87C" stroke="#8C6630" stroke-width="1"/>
+                <ellipse cx="130" cy="13" rx="3" ry="7" fill="#5E1118" opacity="0.5"/>
+                <!-- Fita e Laço Bordô no Diploma -->
+                <rect x="52" y="-1" width="14" height="28" fill="#5E1118"/>
+                <path d="M59 12 C42 -5, 32 8, 56 13 C32 18, 42 30, 59 14" fill="#781620" stroke="#3D090E" stroke-width="0.8"/>
+                <path d="M59 12 C76 -5, 86 8, 62 13 C86 18, 76 30, 62 14" fill="#781620" stroke="#3D090E" stroke-width="0.8"/>
+                <circle cx="59" cy="13" r="4" fill="#4A0B11"/>
+            </g>
+        </svg>
+
+        <!-- CONTEÚDO PRINCIPAL (z-10 para ficar acima das decorações) -->
+        <div class="relative z-10 w-full flex flex-col items-center animate-fade-up">
+
+            <!-- Monograma SC + Dente + Folha -->
+            <div class="mb-2 flex flex-col items-center">
+                <svg class="w-28 h-24 drop-shadow-sm" viewBox="0 0 140 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="monoGold" x1="20" y1="10" x2="120" y2="100" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#9E773E"/>
+                            <stop offset="45%" stop-color="#DFC08A"/>
+                            <stop offset="75%" stop-color="#B38443"/>
+                            <stop offset="100%" stop-color="#87602A"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Letra S estilizada -->
+                    <text x="22" y="84" font-family="'Cinzel', serif" font-size="82" font-weight="600" fill="url(#monoGold)">S</text>
+                    <!-- Letra C estilizada entrelaçada -->
+                    <text x="64" y="88" font-family="'Cinzel', serif" font-size="82" font-weight="400" fill="url(#monoGold)">C</text>
+                    <!-- Ícone de Dente Central -->
+                    <path d="M62 34 C57 34, 54 38, 55 44 C56 50, 58 59, 61 59 C63 59, 64 52, 66 52 C68 52, 69 59, 71 59 C74 59, 76 50, 77 44 C78 38, 75 34, 70 34 C68 34, 67 36, 66 36 C65 36, 64 34, 62 34 Z" fill="#FAF5EF" stroke="url(#monoGold)" stroke-width="2.2"/>
+                    <!-- Folha delicada saindo do dente -->
+                    <path d="M76 47 C84 42, 92 44, 94 48 C88 52, 81 51, 76 47 Z" fill="url(#monoGold)"/>
+                </svg>
+            </div>
+
+            <!-- Nome e Título -->
+            <h1 class="font-cinzel text-2xl sm:text-[26px] font-semibold tracking-wider text-burgundy leading-tight">
+                DRA. SAMARA COSTA
+            </h1>
             
-            <!-- Cabeçalho Elegante Branco e Dourado -->
-            <div class="relative bg-gradient-to-b from-white via-[#FCFAEF] to-white text-gray-900 text-center pt-8 pb-6 px-6 border-b border-dourado/30 shrink-0">
-                <div class="absolute top-0 left-0 right-0 h-1.5 gold-bg"></div>
+            <div class="flex items-center justify-center w-full gap-2.5 my-1">
+                <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-gold"></span>
+                <p class="font-cinzel text-[11px] sm:text-xs tracking-[0.28em] text-burgundy/90 font-semibold uppercase">
+                    Cirurgiã-Dentista
+                </p>
+                <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-gold"></span>
+            </div>
+
+            <!-- Versículo Bíblico -->
+            <blockquote class="mt-2 px-2">
+                <p class="font-cormorant italic text-[17px] sm:text-[18px] leading-snug text-burgundy font-medium">
+                    “O coração do homem planeja o seu caminho,<br>mas o Senhor lhe dirige os passos.”
+                </p>
+                <div class="flex items-center justify-center gap-2 mt-1">
+                    <span class="h-[1px] w-10 bg-gold/70"></span>
+                    <cite class="not-italic font-sans text-[11px] font-medium tracking-wider text-burgundy/85">
+                        Provérbios 16:9
+                    </cite>
+                    <span class="h-[1px] w-10 bg-gold/70"></span>
+                </div>
+            </blockquote>
+
+            <!-- Seção Central: Frase Manuscrita + Foto da Formanda -->
+            <div class="relative w-full mt-3 mb-1 flex items-end justify-center min-h-[250px] sm:min-h-[275px]">
                 
-                <!-- Logotipo / Monograma Dourado SC -->
-                <div class="w-28 h-28 mx-auto mb-3 rounded-full bg-white p-1.5 shadow-xl border-2 border-dourado flex items-center justify-center relative">
-                    <div class="absolute inset-1 rounded-full border border-dourado/40 flex flex-col items-center justify-center bg-[#FAF6EC]">
-                        <span class="font-serif text-3xl font-bold tracking-wider text-vinho">SC</span>
-                        <span class="text-[8px] uppercase tracking-[0.2em] text-dourado-dark font-semibold">Odontologia</span>
-                    </div>
+                <!-- Frase Manuscrita à Esquerda -->
+                <div class="absolute left-0 top-6 sm:top-8 z-20 text-left -rotate-6 select-none pointer-events-none">
+                    <p class="font-script text-[32px] sm:text-[36px] leading-[0.95] text-burgundy drop-shadow-sm">
+                        Sonhe,<br>
+                        <span class="pl-2">Conquiste,</span><br>
+                        <span class="pl-4">Celebre!</span>
+                    </p>
+                    <!-- Traço caligráfico sublinhando -->
+                    <svg class="w-28 h-4 ml-3 -mt-1 text-burgundy" viewBox="0 0 120 15" fill="none">
+                        <path d="M2 12 C35 4, 80 2, 118 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
                 </div>
 
-                <span class="text-[11px] uppercase tracking-[0.35em] text-dourado-dark font-bold block mb-1">Convite de Formatura</span>
-                
-                <h1 class="font-script text-4xl sm:text-5xl text-vinho font-bold drop-shadow-sm mt-1">
-                    Dra. Samara Costa
-                </h1>
-                
-                <div class="flex items-center justify-center space-x-3 my-2">
-                    <div class="w-16 h-[1px] bg-dourado/60"></div>
-                    <span class="font-serif italic text-sm text-gray-600 tracking-widest uppercase">Cirurgiã-Dentista</span>
-                    <div class="w-16 h-[1px] bg-dourado/60"></div>
-                </div>
-
-                <!-- Botão de Música -->
-                <div class="mt-4 flex justify-center">
-                    <button onclick="toggleMusic()" id="musicBtn" class="flex items-center space-x-2 bg-vinho hover:bg-vinho-light border border-dourado text-dourado-shimmer px-4 py-1.5 rounded-full text-xs transition-all shadow-md">
-                        <div class="w-6 h-6 rounded-full gold-bg flex items-center justify-center text-vinho-dark">
-                            <i id="musicIcon" class="fa-solid fa-play text-[10px]"></i>
-                        </div>
-                        <span id="musicText">Tocar Piano Instrumental</span>
-                    </button>
+                <!-- Foto da Formanda (Com opção de substituir se o usuário quiser) -->
+                <div class="portrait-container w-[245px] sm:w-[270px] ml-14 sm:ml-16 flex justify-center items-end">
+                    <img 
+                        id="graduate-photo"
+                        src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80" 
+                        alt="Dra. Samara Costa - Formanda" 
+                        class="portrait-fade w-full h-[255px] sm:h-[280px] object-cover object-top rounded-t-full drop-shadow-md transition-all duration-300"
+                        onerror="this.src='https://placehold.co/400x460/F5ECE1/5E1118?text=Dra.+Samara+Costa'"
+                    >
+                    <!-- Botão discreto para trocar a foto localmente no navegador -->
+                    <label for="photo-upload" title="Alterar foto da formanda" class="cursor-pointer absolute bottom-4 right-2 z-30 bg-champagne/90 hover:bg-white text-burgundy border border-gold rounded-full p-2 shadow-md transition-transform hover:scale-105 flex items-center gap-1 text-[10px] font-medium">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Trocar Foto</span>
+                    </label>
+                    <input type="file" id="photo-upload" accept="image/*" class="hidden">
                 </div>
             </div>
 
-            <!-- Texto de Abertura da Carta -->
-            <div class="px-6 py-8 text-center text-gray-800 space-y-6 flex-1">
-                
-                <p class="font-serif text-sm sm:text-base leading-relaxed text-gray-700 italic px-2">
-                    "Com imensa alegria, convido você para celebrar comigo a realização de um grande sonho: minha formatura em Odontologia! Sua presença tornará esse momento ainda mais especial e inesquecível. Será uma honra compartilhar essa conquista com você!"
+            <!-- Título Principal do Evento -->
+            <div class="w-full -mt-2 z-20">
+                <h2 class="font-cinzel text-[24px] sm:text-[28px] font-bold tracking-wide text-burgundy">
+                    FESTA DE FORMATURA
+                </h2>
+                <!-- Divisor Ornamental com Losango -->
+                <div class="flex items-center justify-center w-full gap-1 my-1">
+                    <span class="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-gold to-gold"></span>
+                    <span class="w-2.5 h-2.5 rotate-45 bg-gold inline-block"></span>
+                    <span class="h-[1.5px] flex-1 bg-gradient-to-l from-transparent via-gold to-gold"></span>
+                </div>
+            </div>
+
+            <!-- Data e Horário -->
+            <div class="w-full grid grid-cols-2 items-center my-2.5 py-1">
+                <!-- Coluna Data -->
+                <div class="flex items-center justify-center gap-2 border-r border-burgundy/40 pr-2">
+                    <!-- Ícone Calendário -->
+                    <svg class="w-8 h-8 text-burgundy shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="3" y="4" width="18" height="18" rx="2.5" ry="2.5"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                        <circle cx="8" cy="14" r="0.8" fill="currentColor"></circle>
+                        <circle cx="12" cy="14" r="0.8" fill="currentColor"></circle>
+                        <circle cx="16" cy="14" r="0.8" fill="currentColor"></circle>
+                        <circle cx="8" cy="18" r="0.8" fill="currentColor"></circle>
+                        <circle cx="12" cy="18" r="0.8" fill="currentColor"></circle>
+                        <circle cx="16" cy="18" r="0.8" fill="currentColor"></circle>
+                    </svg>
+                    <div class="flex items-center gap-1.5 text-left">
+                        <span class="font-cormorant text-4xl sm:text-[42px] font-bold leading-none text-burgundy">19</span>
+                        <div class="font-cinzel text-[10px] sm:text-[11px] font-bold leading-tight text-burgundy">
+                            DEZEMBRO<br>DE 2026
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Horário -->
+                <div class="flex items-center justify-center gap-2 pl-2">
+                    <!-- Ícone Relógio -->
+                    <svg class="w-8 h-8 text-burgundy shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15 14"></polyline>
+                    </svg>
+                    <span class="font-cinzel text-lg sm:text-xl font-bold tracking-wide text-burgundy">
+                        ÀS 20H
+                    </span>
+                </div>
+            </div>
+
+            <!-- Pílula de Localização Interativa (Classic Hall) -->
+            <button 
+                onclick="openLocationModal()"
+                class="group relative inline-flex items-center justify-center gap-2 bg-burgundy hover:bg-burgundy-light text-champagne-light px-7 py-2 rounded-full border-[1.5px] border-gold shadow-md transition-all duration-300 hover:scale-[1.03] active:scale-95 my-1 cursor-pointer"
+                title="Clique para ver o endereço e abrir no mapa"
+            >
+                <svg class="w-5 h-5 text-gold-light group-hover:animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span class="font-cormorant text-xl sm:text-[22px] font-semibold tracking-wide">
+                    Classic Hall
+                </span>
+            </button>
+
+            <!-- Contagem Regressiva em Tempo Real -->
+            <div class="w-full mt-4 relative">
+                <!-- Badge Superior "FALTAM APENAS:" -->
+                <div class="relative z-10 -mb-3 flex justify-center">
+                    <span class="bg-burgundy text-champagne-light font-cinzel text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] px-5 py-1 rounded-full border border-gold shadow-sm">
+                        FALTAM APENAS:
+                    </span>
+                </div>
+
+                <!-- Caixa do Contador -->
+                <div class="bg-champagne-light/75 backdrop-blur-xs border-[1.5px] border-gold rounded-2xl pt-5 pb-3 px-2 shadow-inner grid grid-cols-4 items-center">
+                    <!-- Dias -->
+                    <div class="flex flex-col items-center border-r border-gold/60">
+                        <span id="cd-days" class="font-cormorant text-3xl sm:text-[34px] font-bold leading-none text-burgundy">000</span>
+                        <span class="font-cinzel text-[9px] sm:text-[10px] font-bold tracking-wider text-burgundy/90 mt-1">DIAS</span>
+                    </div>
+                    <!-- Horas -->
+                    <div class="flex flex-col items-center border-r border-gold/60">
+                        <span id="cd-hours" class="font-cormorant text-3xl sm:text-[34px] font-bold leading-none text-burgundy">00</span>
+                        <span class="font-cinzel text-[9px] sm:text-[10px] font-bold tracking-wider text-burgundy/90 mt-1">HORAS</span>
+                    </div>
+                    <!-- Minutos -->
+                    <div class="flex flex-col items-center border-r border-gold/60">
+                        <span id="cd-minutes" class="font-cormorant text-3xl sm:text-[34px] font-bold leading-none text-burgundy">00</span>
+                        <span class="font-cinzel text-[9px] sm:text-[10px] font-bold tracking-wider text-burgundy/90 mt-1">MINUTOS</span>
+                    </div>
+                    <!-- Segundos -->
+                    <div class="flex flex-col items-center">
+                        <span id="cd-seconds" class="font-cormorant text-3xl sm:text-[34px] font-bold leading-none text-burgundy">00</span>
+                        <span class="font-cinzel text-[9px] sm:text-[10px] font-bold tracking-wider text-burgundy/90 mt-1">SEGUNDOS</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção de Agradecimentos -->
+            <div class="w-full mt-5 px-2">
+                <div class="flex items-center justify-center gap-3">
+                    <span class="h-[1px] flex-1 bg-gold/80"></span>
+                    <h3 class="font-script text-3xl sm:text-[34px] text-burgundy leading-none">
+                        Agradecimentos
+                    </h3>
+                    <span class="h-[1px] flex-1 bg-gold/80"></span>
+                </div>
+
+                <p class="font-cormorant italic text-[14.5px] sm:text-[15.5px] leading-relaxed text-burgundy font-medium mt-1.5">
+                    A Deus, pela força e sabedoria. À minha família, por ser meu porto seguro e acreditar em mim. Aos amigos e a todos que fizeram parte desta jornada, minha eterna gratidão.
                 </p>
 
-                <!-- Bloco Data e Hora -->
-                <div class="bg-gradient-to-b from-[#FFFDF9] to-[#FAF5E8] p-5 rounded-2xl border border-dourado/40 shadow-sm space-y-2">
-                    <span class="text-xs uppercase tracking-[0.25em] text-vinho font-bold block">Festa Formatura</span>
-                    
-                    <div class="flex items-center justify-center space-x-3">
-                        <div class="w-16 sm:w-20 h-[1px] bg-dourado/60"></div>
-                        <span class="font-serif text-xs uppercase tracking-widest text-gray-600">DEZEMBRO</span>
-                        <div class="w-16 sm:w-20 h-[1px] bg-dourado/60"></div>
-                    </div>
-
-                    <div class="font-serif text-4xl sm:text-5xl font-bold text-vinho tracking-tight">
-                        19
-                    </div>
-
-                    <div class="text-sm font-bold text-gray-700 tracking-wider">
-                        SÁBADO • 2026 ÀS 20:00H
-                    </div>
+                <!-- Ornamento Final com Coração -->
+                <div class="flex items-center justify-center gap-2 mt-2 text-burgundy">
+                    <svg class="w-24 h-3" viewBox="0 0 100 12" fill="none">
+                        <path d="M2 8 C25 2, 60 12, 98 6" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="w-5 h-5 text-burgundy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                    </svg>
+                    <svg class="w-24 h-3" viewBox="0 0 100 12" fill="none">
+                        <path d="M98 8 C75 2, 40 12, 2 6" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                    </svg>
                 </div>
-
-                <!-- Local da Festa -->
-                <div class="space-y-1.5 px-2">
-                    <h3 class="font-serif font-bold text-xl text-vinho tracking-wide">CLASSIC HALL</h3>
-                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed font-sans">
-                        Av. Gov. Agamenon Magalhães, S/N - Salgadinho, Olinda - PE, 53110-710
-                    </p>
-                </div>
-
-                <!-- Botões de Ação -->
-                <div class="space-y-3 pt-2">
-                    <a href="https://wa.me/5581996185962?text=Olá%20Samara!%20Confirmo%20minha%20presença%20na%20sua%20formatura%20de%20Odontologia!" target="_blank" rel="noopener noreferrer" 
-                       class="w-full gold-bg hover:opacity-95 text-vinho-dark font-bold py-3 px-4 rounded-xl shadow-md transition-all duration-300 flex items-center justify-center space-x-2.5">
-                        <i class="fa-solid fa-user-check text-base"></i>
-                        <span class="text-xs uppercase tracking-widest">CONFIRMA PRESENÇA</span>
-                    </a>
-
-                    <a href="https://maps.google.com/?q=Classic+Hall+Olinda" target="_blank" rel="noopener noreferrer" 
-                       class="w-full bg-vinho hover:bg-vinho-light text-white font-semibold py-3 px-4 rounded-xl shadow-md transition-all duration-300 flex items-center justify-center space-x-2.5 border border-dourado/50">
-                        <i class="fa-solid fa-location-dot text-dourado text-base"></i>
-                        <span class="text-xs uppercase tracking-widest">LOCALIZAÇÃO DA FESTA</span>
-                    </a>
-
-                    <button onclick="abrirPresentes()" 
-                       class="w-full bg-white hover:bg-gray-50 text-vinho border border-vinho/30 font-semibold py-3 px-4 rounded-xl shadow-sm transition-all duration-300 flex items-center justify-center space-x-2.5">
-                        <i class="fa-solid fa-gift text-vinho text-base"></i>
-                        <span class="text-xs uppercase tracking-widest">SUGESTÕES DE PRESENTES</span>
-                    </button>
-                </div>
-
-                <div class="w-16 h-[1px] bg-dourado/40 mx-auto my-6"></div>
-
-                <!-- Agradecimentos -->
-                <div class="space-y-4 px-2 text-left bg-gradient-to-b from-[#FAF6EC] to-white p-5 rounded-2xl border border-dourado/30">
-                    <div class="text-center">
-                        <h4 class="font-script text-3xl text-vinho font-bold">Agradecimentos</h4>
-                    </div>
-                    <p class="text-xs sm:text-sm text-gray-700 leading-relaxed font-sans text-center">
-                        Hoje, meu coração transborda gratidão por cada passo desta jornada. A Deus, por me conceder força, sabedoria e fé para superar os desafios. À minha família, por ser meu alicerce, pelo amor incondicional e por nunca deixar de acreditar em mim. Aos meus amigos e a todos que fizeram parte dessa caminhada, meu carinho e minha sincera gratidão por cada palavra de incentivo, cada gesto de apoio e cada momento compartilhado.
-                    </p>
-                    <p class="text-xs sm:text-sm text-gray-700 leading-relaxed font-sans text-center">
-                        Concluir o curso de Odontologia é a realização de um sonho construído com dedicação, renúncias e perseverança. Que este seja apenas o início de uma trajetória guiada pela ética, pela ciência e pelo compromisso de fazer a diferença.
-                    </p>
-                    <div class="text-center pt-2">
-                        <p class="text-xs font-semibold text-vinho tracking-widest uppercase">Com carinho e gratidão,</p>
-                        <p class="font-script text-2xl text-dourado-dark font-bold mt-1">Dra. Samara Costa</p>
-                    </div>
-                </div>
-
             </div>
 
-            <div class="bg-vinho text-center py-4 px-4 border-t border-dourado/30 text-[11px] text-dourado-shimmer tracking-widest uppercase shrink-0">
-                Formatura de Odontologia • 2026
+            <!-- Barra de Ações Interativas do Convite Digital -->
+            <div class="w-full mt-5 pt-3 border-t border-gold/40 flex flex-wrap items-center justify-center gap-2.5 z-20">
+                <button 
+                    onclick="openRsvpModal()" 
+                    class="btn-pulse flex-1 min-w-[155px] bg-burgundy hover:bg-burgundy-dark text-champagne-light font-cinzel text-xs font-semibold tracking-wider py-3 px-4 rounded-full border border-gold transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    Confirmar Presença
+                </button>
+
+                <button 
+                    onclick="addToCalendar()" 
+                    class="bg-champagne-light hover:bg-white text-burgundy font-cinzel text-xs font-semibold tracking-wider py-3 px-3.5 rounded-full border border-gold shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    title="Salvar na Agenda"
+                >
+                    <svg class="w-4 h-4 text-burgundy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    Agenda
+                </button>
+
+                <button 
+                    onclick="shareInvite()" 
+                    class="bg-champagne-light hover:bg-white text-burgundy p-3 rounded-full border border-gold shadow-sm transition-all cursor-pointer"
+                    title="Compartilhar Convite"
+                >
+                    <svg class="w-4 h-4 text-burgundy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                    </svg>
+                </button>
             </div>
 
         </div>
+    </main>
 
-
-        <!-- ENVELOPE INTERATIVO DE ABERTURA (Branco e Dourado) -->
-        <div id="envelopeBody" class="envelope-body absolute inset-0 w-full h-full bg-gradient-to-br from-white via-[#FAF6EC] to-[#F3E5AB]/40 rounded-2xl carta-sombra border-2 border-dourado overflow-hidden cursor-pointer flex flex-col justify-between z-30 transition-all duration-500" onclick="abrirEnvelope()">
-            
-            <div class="absolute inset-0 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] opacity-20 [background-size:20px_20px]"></div>
-
-            <div class="absolute inset-0 pointer-events-none z-10">
-                <div class="absolute inset-0 bg-black/5 envelope-flap-left"></div>
-                <div class="absolute inset-0 bg-black/10 envelope-flap-right"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-dourado/20 to-transparent envelope-flap-bottom"></div>
-            </div>
-
-            <!-- Aba Superior -->
-            <div class="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-white to-[#FAF5E8] envelope-flap-top z-20 border-b border-dourado/50 shadow-md"></div>
-
-            <!-- Lacre Dourado com Monograma SC -->
-            <div class="absolute inset-0 m-auto w-32 h-32 z-40 flex flex-col items-center justify-center seal-btn group">
-                <div class="w-24 h-24 rounded-full gold-bg shadow-2xl border-4 border-white flex items-center justify-center seal-pulse relative group-hover:scale-105 transition-transform duration-300">
-                    <div class="w-20 h-20 rounded-full border border-vinho/30 bg-white flex flex-col items-center justify-center shadow-inner">
-                        <span class="font-serif text-2xl font-bold tracking-wider text-vinho">SC</span>
-                    </div>
-                </div>
-
-                <div class="mt-2 text-center pointer-events-none space-y-1">
-                    <span class="bg-vinho text-dourado-shimmer text-xs font-semibold uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full border border-dourado/70 shadow-md block whitespace-nowrap">
-                        clique para abrir
-                    </span>
-                    <span class="text-[10px] text-vinho font-bold block bg-white/80 px-2 py-0.5 rounded shadow">
-                        🎹 Toca com Piano Suave
-                    </span>
-                </div>
-            </div>
-
-            <div class="relative z-10 mt-auto p-5 text-center pointer-events-none">
-                <p class="font-serif italic text-vinho/80 text-sm tracking-widest font-semibold">Convite Especial de Formatura</p>
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- Modal de Sugestões de Presentes -->
-    <div id="modalPresentes" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-6 border-2 border-dourado text-center space-y-4 shadow-2xl relative">
-            <button onclick="fecharPresentes()" class="absolute top-3 right-3 text-vinho hover:text-vinho-dark text-lg font-bold w-8 h-8 rounded-full bg-vinho/10 flex items-center justify-center">
-                <i class="fa-solid fa-xmark"></i>
+    <!-- MODAL: Localização (Classic Hall) -->
+    <div id="location-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4">
+        <div class="bg-champagne-light border-2 border-gold rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl relative animate-fade-up">
+            <button onclick="closeModal('location-modal')" class="absolute top-3 right-3 text-burgundy/60 hover:text-burgundy p-1 cursor-pointer">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
-            <div class="w-12 h-12 rounded-full gold-bg mx-auto flex items-center justify-center text-vinho-dark text-xl shadow-md">
-                <i class="fa-solid fa-gift"></i>
+            
+            <div class="w-12 h-12 rounded-full bg-burgundy text-gold-light flex items-center justify-center mx-auto mb-3 border border-gold">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
             </div>
-            <h3 class="font-serif text-2xl font-bold text-vinho">Sugestões de Presentes</h3>
-            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed font-sans">
-                A sua presença é o presente mais importante da minha vida! Caso queira me presentear de forma carinhosa, sugestões de pix ou lista de presentes podem ser consultadas diretamente pelo WhatsApp:
+            
+            <h3 class="font-cinzel text-xl font-bold text-burgundy">Classic Hall</h3>
+            <p class="font-cormorant text-lg text-burgundy/90 mt-1">
+                Recepção & Baile de Formatura<br>
+                <strong>19 de Dezembro de 2026 às 20h</strong>
             </p>
-            <a href="https://wa.me/5581996185962?text=Olá%20Samara!%20Gostaria%20de%20saber%20as%20sugestões%20de%20presentes%20da%20sua%20formatura." target="_blank" 
-               class="inline-block w-full gold-bg text-vinho-dark font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider shadow-md">
-                Consultar via WhatsApp
-            </a>
+            <p class="text-xs text-burgundy/75 mt-2">
+                Av. Agamenon Magalhães, S/N - Salgadinho, Olinda - PE
+            </p>
+
+            <div class="mt-5 flex flex-col gap-2.5">
+                <a 
+                    href="https://www.google.com/maps/search/?api=1&query=Classic+Hall+Olinda" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="w-full bg-burgundy hover:bg-burgundy-light text-champagne-light font-cinzel text-xs font-semibold tracking-wider py-3 rounded-full border border-gold transition-all"
+                >
+                    Abrir no Google Maps
+                </a>
+                <button 
+                    onclick="copyAddress()" 
+                    class="w-full bg-white hover:bg-champagne text-burgundy font-cinzel text-xs font-semibold tracking-wider py-2.5 rounded-full border border-gold/60 transition-all cursor-pointer"
+                >
+                    Copiar Endereço
+                </button>
+            </div>
         </div>
     </div>
 
-    <!-- Scripts de Interação -->
+    <!-- MODAL: Confirmação de Presença (RSVP) -->
+    <div id="rsvp-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4">
+        <div class="bg-champagne-light border-2 border-gold rounded-2xl max-w-sm w-full p-6 text-left shadow-2xl relative animate-fade-up">
+            <button onclick="closeModal('rsvp-modal')" class="absolute top-3 right-3 text-burgundy/60 hover:text-burgundy p-1 cursor-pointer">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <div class="text-center mb-4">
+                <h3 class="font-cinzel text-xl font-bold text-burgundy">Confirmar Presença</h3>
+                <p class="font-cormorant italic text-base text-burgundy/85">
+                    Será uma honra celebrar este momento especial com você!
+                </p>
+            </div>
+
+            <form id="rsvp-form" onsubmit="handleRsvpSubmit(event)" class="space-y-3.5">
+                <div>
+                    <label class="block font-cinzel text-[11px] font-bold text-burgundy mb-1">Seu Nome Completo *</label>
+                    <input type="text" id="guest-name" required placeholder="Ex: Maria Silva" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/70 text-burgundy text-sm focus:outline-none focus:border-burgundy">
+                </div>
+
+                <div>
+                    <label class="block font-cinzel text-[11px] font-bold text-burgundy mb-1">Quantidade de Acompanhantes</label>
+                    <select id="guest-count" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/70 text-burgundy text-sm focus:outline-none focus:border-burgundy">
+                        <option value="Somente eu (1 pessoa)">Somente eu (1 pessoa)</option>
+                        <option value="Eu + 1 acompanhante">Eu + 1 acompanhante</option>
+                        <option value="Eu + 2 acompanhantes">Eu + 2 acompanhantes</option>
+                        <option value="Eu + 3 acompanhantes">Eu + 3 acompanhantes</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-cinzel text-[11px] font-bold text-burgundy mb-1">Mensagem para a Formanda (Opcional)</label>
+                    <textarea id="guest-message" rows="2" placeholder="Deixe uma mensagem de carinho para a Dra. Samara..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-gold/70 text-burgundy text-sm focus:outline-none focus:border-burgundy"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-burgundy hover:bg-burgundy-light text-champagne-light font-cinzel text-xs font-semibold tracking-wider py-3.5 rounded-full border border-gold shadow-md transition-all cursor-pointer mt-2">
+                    Enviar Confirmação
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast / Notificação Flutuante (Substitui alert) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-burgundy text-champagne-light border border-gold px-5 py-3 rounded-full shadow-xl text-xs font-medium tracking-wide opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-gold-light"></span>
+        <span id="toast-text">Mensagem</span>
+    </div>
+
     <script>
-        let musicPlaying = false;
-        let audioCtx = null;
-        let synthInterval = null;
+        // 1. CONTAGEM REGRESSIVA PARA 19 DE DEZEMBRO DE 2026 ÀS 20:00
+        const eventDate = new Date('2026-12-19T20:00:00').getTime();
 
-        // Melodia de piano relaxante sintetizada por Web Audio API
-        function playGentlePianoSynthesizer() {
-            try {
-                if (!audioCtx) {
-                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                }
-                if (audioCtx.state === 'suspended') {
-                    audioCtx.resume();
-                }
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
 
-                const notes = [
-                    {f: 523.25, d: 0.8}, {f: 659.25, d: 0.8}, {f: 783.99, d: 1.4},
-                    {f: 587.33, d: 0.8}, {f: 659.25, d: 0.8}, {f: 523.25, d: 1.4},
-                    {f: 440.00, d: 0.8}, {f: 523.25, d: 0.8}, {f: 659.25, d: 1.4}
-                ];
-
-                let time = audioCtx.currentTime;
-                notes.forEach(note => {
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(note.f, time);
-                    
-                    gain.gain.setValueAtTime(0.15, time);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, time + note.d);
-                    
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    
-                    osc.start(time);
-                    osc.stop(time + note.d);
-                    
-                    time += note.d + 0.1;
-                });
-            } catch(e) {
-                console.log("Audio synthesis notice:", e);
+            if (distance <= 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-minutes').textContent = '00';
+                document.getElementById('cd-seconds').textContent = '00';
+                return;
             }
-        }
-        
-        function toggleMusic() {
-            const audio = document.getElementById('bgMusic');
-            const icon = document.getElementById('musicIcon');
-            const text = document.getElementById('musicText');
 
-            if (!musicPlaying) {
-                playGentlePianoSynthesizer();
-                if(!synthInterval) {
-                    synthInterval = setInterval(playGentlePianoSynthesizer, 8000);
-                }
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-                audio.play().then(() => {
-                    musicPlaying = true;
-                    if(icon) icon.className = "fa-solid fa-pause text-[10px]";
-                    if(text) text.textContent = "Pausar piano";
-                }).catch(err => {
-                    musicPlaying = true;
-                    if(icon) icon.className = "fa-solid fa-pause text-[10px]";
-                    if(text) text.textContent = "Pausar piano";
-                });
-            } else {
-                audio.pause();
-                if(synthInterval) {
-                    clearInterval(synthInterval);
-                    synthInterval = null;
-                }
-                musicPlaying = false;
-                if(icon) icon.className = "fa-solid fa-play text-[10px]";
-                if(text) text.textContent = "Tocar Piano Instrumental";
-            }
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
         }
 
-        function abrirEnvelope() {
-            const wrapper = document.getElementById('envelopeWrapper');
-            const envelope = document.getElementById('envelopeBody');
-            const carta = document.getElementById('cartaContent');
-            const audio = document.getElementById('bgMusic');
+        // Atualiza imediatamente e a cada segundo
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
 
-            playGentlePianoSynthesizer();
-            if(!synthInterval) {
-                synthInterval = setInterval(playGentlePianoSynthesizer, 8000);
+        // 2. TROCA DE FOTO DA FORMANDA (Caso queira inserir a foto original diretamente no navegador)
+        const photoUpload = document.getElementById('photo-upload');
+        const graduatePhoto = document.getElementById('graduate-photo');
+
+        photoUpload.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    graduatePhoto.src = e.target.result;
+                    showToast('Foto atualizada com sucesso!');
+                };
+                reader.readAsDataURL(file);
             }
+        });
 
-            audio.play().then(() => {
-                musicPlaying = true;
-                const icon = document.getElementById('musicIcon');
-                const text = document.getElementById('musicText');
-                if(icon && text) {
-                    icon.className = "fa-solid fa-pause text-[10px]";
-                    text.textContent = "Pausar piano";
-                }
-            }).catch(e => {
-                musicPlaying = true;
-                const icon = document.getElementById('musicIcon');
-                const text = document.getElementById('musicText');
-                if(icon && text) {
-                    icon.className = "fa-solid fa-pause text-[10px]";
-                    text.textContent = "Pausar piano";
-                }
-            });
+        // 3. CONTROLE DE MODAIS
+        function openLocationModal() {
+            const modal = document.getElementById('location-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
 
-            wrapper.classList.add('open-envelope');
+        function openRsvpModal() {
+            const modal = document.getElementById('rsvp-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Fechar modal clicando fora
+        window.addEventListener('click', function(e) {
+            if (e.target.id === 'location-modal') closeModal('location-modal');
+            if (e.target.id === 'rsvp-modal') closeModal('rsvp-modal');
+        });
+
+        // 4. NOTIFICAÇÃO TOAST
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = message;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
 
             setTimeout(() => {
-                envelope.style.display = 'none';
-                carta.style.opacity = '1';
-                carta.style.transform = 'scale(1)';
-                wrapper.classList.remove('envelope-container');
-                wrapper.style.maxHeight = '98vh';
-            }, 650);
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 3200);
         }
 
-        function abrirPresentes() {
-            document.getElementById('modalPresentes').classList.remove('hidden');
+        // 5. COPIAR ENDEREÇO
+        function copyAddress() {
+            const address = 'Classic Hall - Av. Agamenon Magalhães, S/N - Salgadinho, Olinda - PE';
+            const tempInput = document.createElement('input');
+            tempInput.value = address;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Endereço copiado para a área de transferência!');
         }
 
-        function fecharPresentes() {
-            document.getElementById('modalPresentes').classList.add('hidden');
+        // 6. CONFIRMAÇÃO DE PRESENÇA (RSVP)
+        function handleRsvpSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('guest-name').value.trim();
+            const count = document.getElementById('guest-count').value;
+            const msg = document.getElementById('guest-message').value.trim();
+
+            closeModal('rsvp-modal');
+            showToast(`Presença de ${name} confirmada! Obrigada!`);
+            document.getElementById('rsvp-form').reset();
+        }
+
+        // 7. SALVAR NA AGENDA (.ICS)
+        function addToCalendar() {
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'BEGIN:VEVENT',
+                'DTSTART:20261219T230000Z',
+                'DTEND:20261220T040000Z',
+                'SUMMARY:Festa de Formatura - Dra. Samara Costa (Cirurgiã-Dentista)',
+                'DESCRIPTION:Sonhe, Conquiste, Celebre! Festa de Formatura da Dra. Samara Costa.',
+                'LOCATION:Classic Hall',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'Formatura_Dra_Samara_Costa.ics');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Evento baixado para sua agenda!');
+        }
+
+        // 8. COMPARTILHAR CONVITE
+        function shareInvite() {
+            const shareText = 'Você está convidado(a) para a Festa de Formatura da Dra. Samara Costa - Cirurgiã-Dentista! Dia 19 de Dezembro de 2026 às 20h no Classic Hall.';
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Formatura - Dra. Samara Costa',
+                    text: shareText,
+                    url: window.location.href
+                }).catch(() => {});
+            } else {
+                const tempInput = document.createElement('input');
+                tempInput.value = shareText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast('Texto do convite copiado para compartilhar!');
+            }
         }
     </script>
-
 </body>
 </html>
